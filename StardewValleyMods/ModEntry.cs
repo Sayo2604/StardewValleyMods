@@ -23,7 +23,8 @@ namespace VietnameseCharacterTTS
                 _tts = new TextToSpeech(
                     cacheDirectory,
                     _config.ApiKey,
-                    _config.Speed
+                    _config.Speed,
+                    Monitor
                 );
 
                 helper.Events.GameLoop.GameLaunched += OnGameLaunched;

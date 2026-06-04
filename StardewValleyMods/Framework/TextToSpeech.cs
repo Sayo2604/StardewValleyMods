@@ -70,26 +70,38 @@ namespace VietnameseCharacterTTS.Framework
                     {
                         // Trẻ em dùng giọng Standard để có cảm giác thanh, cao và hơi ngây ngô
                         voiceName = (gender == Gender.Female) ? "vi-VN-Standard-A" : "vi-VN-Standard-C";
-                        speed = _speed + 0.05;
+                        speed = speed + 0.05;
                     }
-                    else if (npc.Age == 1) // Nếu là THANH THIẾU NIÊN (Haley, Abigail, Sam...)
+                    else
                     {
-                        // Thanh niên ưu tiên giọng Neural2 thế hệ mới cực kỳ trẻ trung và bắt trend
-                        voiceName = (gender == Gender.Female) ? "vi-VN-Neural2-A" : "vi-VN-Neural2-B";
-                        speed = _speed + 0.1;
-                    }
-                    else // NGƯỜI LỚN HOẶC NGƯỜI GIÀ (Age == 0)
-                    {
-                        // Nếu là người hướng nội hoặc nhút nhát (Shy), chọn giọng WaveNet trầm ấm, đĩnh đạc
+                        // Người lớn dùng giọng Wavenet để có cảm giác dày dặn và trưởng thành hơn
                         if (npc.SocialAnxiety == 1)
                         {
-                            voiceName = (gender == Gender.Female) ? "vi-VN-Wavenet-C" : "vi-VN-Neural2-D";
-                            speed = _speed - 0.05;
+                            // Sử dụng giọng Wavenet C và D có ngữ điệu trầm, ấm và cực kỳ ổn định trên máy chủ Google
+                            voiceName = (gender == Gender.Female) ? "vi-VN-Wavenet-C" : "vi-VN-Wavenet-D";
                         }
-                        else // Người lớn hướng ngoại hoặc bình thường
+                        else
                         {
                             voiceName = (gender == Gender.Female) ? "vi-VN-Wavenet-A" : "vi-VN-Wavenet-B";
                         }
+                    }
+
+                    if (npc.SocialAnxiety == 1)
+                    {
+                        speed = speed - 0.1; // Giảm tốc độ nói cho những NPC có SocialAnxiety cao để tạo cảm giác ngập ngừng, rụt rè
+                    }
+                    else if (npc.SocialAnxiety == 2)
+                    {
+                        speed = speed + 0.1; // Tăng tốc độ nói cho những NPC có SocialAnxiety thấp để tạo cảm giác tự tin, hoạt bát
+                    }
+
+                    if (npc.Optimism == 0)
+                    {
+                        speed = speed + 0.05; // Tăng tốc độ nói cho những NPC có Optimism cao để tạo cảm giác vui vẻ, lạc quan
+                    }
+                    else if (npc.Optimism == 2)
+                    {
+                        speed = speed - 0.05; // Giảm tốc độ nói cho những NPC có Optimism thấp để tạo cảm giác u sầu, bi quan
                     }
 
                     // 3. ĐẶC CÁCH CHIẾN LƯỢC: Nếu là các nhân vật siêu đặc biệt (Quái vật, Pháp sư, thực thể không rõ giới tính)
